@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Bravo Two";
+const description = "Prototype viewer for upcoming experiments.";
+const externalUrl = "https://stream-boat-84572891.figma.site";
+---
+
+<Layout {title} {description}>
+  <main class="viewer" aria-label="Bravo Two Prototype">
+    <iframe
+      src={externalUrl}
+      title="Bravo Two Prototype"
+      loading="lazy"
+      allow="fullscreen; clipboard-read; clipboard-write"
+      referrerpolicy="no-referrer"
+    />
+    <noscript>
+      <p>
+        JavaScript is disabled. Open the prototype directly:
+        <a href={externalUrl} rel="nofollow noopener">Bravo Two Prototype</a>.
+      </p>
+    </noscript>
+  </main>
+</Layout>
+
+<style>
+  .viewer {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    display: grid;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  noscript {
+    align-self: center;
+    justify-self: center;
+    padding: 1rem;
+    max-width: 40ch;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 0.5rem;
+    color: inherit;
+  }
+
+  noscript a {
+    color: inherit;
+  }
+</style>
